@@ -1,224 +1,175 @@
 <!doctype html>
-<html lang="nl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JohnsWhaleTracker</title>
-<link rel="icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JohnsWhaleTracker</title><link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ===== THEMA — pas alleen deze variabelen aan voor je eigen kleuren ===== */
-:root{
-  --accent:#4fc3ff;          /* lichtblauw, uit het logo */
-  --accent-2:#1e88e5;
-  --accent-ink:#021627;      /* tekst op lichtblauwe knoppen */
-  --bg:#020a16; --panel:#071628; --panel-2:#0b2038; --line:#13304f;
-  --text:#e8f4ff; --muted:#86a6c4;
-  --up:#3ddc97; --down:#ff6b6b; --neutral:#86a6c4;
-  --radius:14px;
-}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#0a2a4d 0%,var(--bg) 60%) fixed,var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
-a{color:var(--accent)}
-.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 60px}
-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.logo{height:72px;width:72px;border-radius:50%;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 35%,transparent)}
-.logo-fallback{height:56px;width:56px;border-radius:12px;display:grid;place-items:center;font-size:30px;
-  background:linear-gradient(135deg,var(--accent),var(--accent-2))}
-.brand h1{margin:0;font-size:26px;letter-spacing:-.02em}
-.brand h1 span{color:var(--accent)}
-.brand p{margin:0;color:var(--muted);font-size:13px}
-.spacer{flex:1}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;
-  background:var(--panel);border:1px solid var(--line);font-size:13px;white-space:nowrap}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--neutral)}
-.dot.on{background:var(--up);box-shadow:0 0 0 4px color-mix(in srgb,var(--up) 25%,transparent)}
-.dot.off{background:var(--down)}
-.btn{padding:8px 14px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;
-  text-decoration:none;white-space:nowrap}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
-.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-.kpi .v{font-size:26px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
-.kpi .v.txt{font-size:18px;line-height:1.3;margin-top:6px}
-.kpi .s{color:var(--muted);font-size:12px}
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
-.tab{background:none;border:0;color:var(--muted);padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;
-  border-bottom:2px solid transparent;white-space:nowrap}
-.tab.active{color:var(--accent);border-color:var(--accent)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-select,input{background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:9px;
-  padding:7px 10px;font:inherit}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0;background:var(--panel)}
-td.num,th.num{text-align:right}
-tr:hover td{background:var(--panel-2)}
-.badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;background:var(--panel-2)}
-.b-up{color:var(--up)} .b-down{color:var(--down)} .b-neu{color:var(--muted)}
-.mono{font-family:"JetBrains Mono",monospace;font-size:12px}
-.ret{font-weight:600}
-.empty{color:var(--muted);padding:30px;text-align:center}
-.note{color:var(--muted);font-size:12px;margin-top:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px}
-.card h3{margin:0 0 4px;font-size:16px}
-.card ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.seg button{background:var(--panel-2);border:0;color:var(--muted);padding:7px 11px;font:inherit;cursor:pointer}
-.seg button.active{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.hidden{display:none}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <img class="logo" id="logo" src="assets/logo.png" alt="JohnsWhaleTracker"
-         onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'logo-fallback',textContent:'🐋'}))">
-    <div class="brand"><h1>Johns<span>Whale</span>Tracker</h1><p>Whale Tracker × Data Analysis</p></div>
-    <div class="spacer"></div>
-    <span class="pill"><span class="dot" id="srvDot"></span><span id="srvText">laden…</span></span>
-    <a class="btn hidden" id="tgBtn" target="_blank" rel="noopener">Telegram-kanaal</a>
-  </header>
-
-  <section class="kpis" id="kpis"></section>
-
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-tab="feed">Live feed</button>
-    <button class="tab" data-tab="perf">Prestaties</button>
-    <button class="tab" data-tab="clusters">Insider-clusters</button>
-    <button class="tab" data-tab="wallets">Gevolgde wallets</button>
-  </nav>
-
-  <section id="tab-feed" class="panel">
-    <div class="filters">
-      <select id="fKind"><option value="">Alle markten</option><option value="crypto">Crypto</option><option value="stock">Aandelen</option></select>
-      <select id="fType"><option value="">Alle signaaltypes</option></select>
-      <select id="fDir"><option value="">Elke richting</option><option value="1">Bullish</option><option value="-1">Bearish</option><option value="0">Neutraal</option></select>
-      <input id="fSearch" placeholder="Zoek asset / wallet / insider" size="26">
-      <select id="fMin"><option value="0">Elke waarde</option><option value="100000">≥ $100k</option><option value="1000000">≥ $1M</option><option value="10000000">≥ $10M</option></select>
-    </div>
-    <div class="tablewrap"><table id="feedTable"></table></div>
-    <p class="note">Rendement = koersverandering in de richting van het signaal (long bij bullish, short bij bearish), gemeten vanaf het moment dat de bot het signaal zag. Grijs = nog niet bekend.</p>
-  </section>
-
-  <section id="tab-perf" class="panel hidden">
-    <div class="filters">
-      <div class="seg" id="perfKind"><button data-v="crypto" class="active">Crypto</button><button data-v="stock">Aandelen</button></div>
-      <div class="seg" id="perfMetric"><button data-v="avg" class="active">Gem. rendement</button><button data-v="avg_excess">vs benchmark</button><button data-v="hit_rate">Hit-rate</button><button data-v="median">Mediaan</button></div>
-    </div>
-    <div class="tablewrap"><table id="perfTable"></table></div>
-    <p class="note">Benchmark: BTC voor crypto, SPY voor aandelen. "vs benchmark" laat zien of het signaal méér opleverde dan gewoon de markt kopen. Wees voorzichtig met conclusies bij kleine n (onder ~30).</p>
-  </section>
-
-  <section id="tab-clusters" class="panel hidden"><div class="cards" id="clusterCards"></div></section>
-  <section id="tab-wallets" class="panel hidden"><div class="tablewrap"><table id="walletTable"></table></div></section>
-</div>
-
+:root{--accent:#4fc3ff;--accent-ink:#021627;--bg:#020a16;--panel:#071628;--panel-2:#0b2038;--line:#13304f;--text:#e8f4ff;--muted:#8fafcc;--up:#3ddc97;--down:#ff7b7b;--warn:#ffc65c;--bar:#3b9edb;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--accent)}button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}header img{width:56px;height:56px;border-radius:50%}h1{margin:0;font-size:23px;letter-spacing:-.02em}h1 span{color:var(--accent)}header p{margin:0;color:var(--muted);font-size:13px}.sp{flex:1}
+h2{font-size:17px;margin:0 0 4px}h3{font-size:14px;margin:0 0 8px}.mut{color:var(--muted)}.sm{font-size:12px}
+.pill{display:inline-flex;gap:7px;align-items:center;padding:6px 11px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}.dot.g{background:var(--up)}.dot.r{background:var(--down)}.dot.o{background:var(--warn)}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}nav button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 13px;color:var(--muted);font-weight:600;white-space:nowrap}nav button.on{color:var(--accent);border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px}.kpi .v{font-size:22px;font-weight:700}.kpi .l,.kpi .s{color:var(--muted);font-size:12px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}.g2>.panel{margin:0}.mb{margin-bottom:14px}
+.ex{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;align-items:start}
+.flt{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}.flt details{border-top:1px solid var(--line);padding:8px 0}.flt summary{cursor:pointer;font-weight:600;font-size:13px}.flt summary b{color:var(--accent);font-weight:600}
+.opt{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:13px;cursor:pointer}.opt input{accent-color:var(--accent);width:16px;height:16px;margin:0}.opt .n{margin-left:auto;color:var(--muted);font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{background:var(--panel-2);border:0;padding:6px 11px;color:var(--muted)}.seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 12px}.btn:hover{border-color:var(--accent)}select,input[type=date],input[type=search]{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 9px;max-width:100%}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--muted);font-weight:500;font-size:12px}th.s{cursor:pointer}td.n,th.n{text-align:right}tbody tr.c{cursor:pointer}tbody tr.c:hover td{background:var(--panel-2)}td.w{white-space:normal;min-width:160px}.lb{white-space:normal;max-width:330px}
+.up{color:var(--up)}.down{color:var(--down)}.warn{color:var(--warn)}.tag{display:inline-block;padding:1px 7px;border-radius:5px;background:var(--panel-2);font-size:12px;margin:1px 3px 1px 0;border:1px solid var(--line)}.tag.star{border-color:var(--accent);color:var(--accent)}.tag.bad{border-color:var(--warn);color:var(--warn)}
+.ver{display:inline-flex;gap:7px;align-items:center;font-weight:600}.chk{list-style:none;padding:0;margin:0}.chk li{display:grid;grid-template-columns:20px 1fr auto;gap:6px;padding:5px 0;border-bottom:1px solid var(--line)}
+svg{display:block;width:100%;max-width:860px;height:auto}svg text{fill:var(--muted);font-size:11px;font-family:inherit}#tip{position:fixed;z-index:9;pointer-events:none;background:#0d2846;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;display:none;max-width:260px}
+.empty{padding:26px;text-align:center;color:var(--muted)}ol,ul{margin:6px 0;padding-left:20px}
+@media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:1fr 1fr}.panel{overflow-x:auto}.flt{position:static;max-height:none}}
+</style></head><body><div class="wrap">
+<header><img src="assets/logo.png" alt=""><div><h1>Johns<span>Whale</span>Tracker</h1><p>Whale Tracker × Data Analysis</p></div><div class="sp"></div><span id="hd" class="row"></span></header>
+<nav id="nav"></nav><main id="main"><div class="empty">Laden…</div></main></div><div id="tip"></div>
 <script>
-const NAMES={WHALE_BUY:"Whale koopt",WHALE_SELL:"Whale verkoopt",WHALE_TO_EXCHANGE:"Whale → exchange",
- WHALE_FROM_EXCHANGE:"Whale ← exchange",WHALE_TRANSFER_IN:"Whale ontvangt",WHALE_TRANSFER_OUT:"Whale verstuurt",
- EXCHANGE_INFLOW:"Exchange-instroom",EXCHANGE_OUTFLOW:"Exchange-uitstroom",LARGE_TRANSFER:"Grote transfer",
- INSIDER_BUY:"Insider-aankoop",INSIDER_CLUSTER:"Insider-cluster"};
-const HZ={crypto:["5m","1h","4h","1d","7d"],stock:["1d","7d","30d","90d"]};
-let D={signals:[],stats:[],status:{},wallets:[]};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const money=v=>v==null?"?":Math.abs(v)>=1e9?`$${(v/1e9).toFixed(1)}B`:Math.abs(v)>=1e6?`$${(v/1e6).toFixed(1)}M`:Math.abs(v)>=1e3?`$${(v/1e3).toFixed(0)}k`:`$${v.toFixed(0)}`;
-const pct=v=>v==null?"–":`${v>0?"+":""}${(v*100).toFixed(2)}%`;
-const ago=t=>{if(!t)return"nooit";const m=Math.round((Date.now()/1000-t)/60);return m<1?"zojuist":m<60?`${m} min`:m<1440?`${Math.round(m/60)} u`:`${Math.round(m/1440)} d`};
-const when=t=>new Date(t*1000).toLocaleString("nl-NL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-function retColor(v,scale=0.05){if(v==null)return"var(--muted)";const a=Math.min(Math.abs(v)/scale,1);
-  return `color-mix(in srgb, ${v>=0?"var(--up)":"var(--down)"} ${40+60*a}%, var(--muted))`}
-const dirBadge=d=>d>0?'<span class="badge b-up">▲ bullish</span>':d<0?'<span class="badge b-down">▼ bearish</span>':'<span class="badge b-neu">• neutraal</span>';
+"use strict";
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||"")?esc(u):"";
+const nf=(v,d=1)=>v.toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(v,d=1)=>v==null||!isFinite(v)?"–":(v>0?"+":"")+nf(v*100,d)+"%";
+const pc=v=>v==null?"mut":v>0?"up":v<0?"down":"";
+const P=(v,d)=>`<span class="${pc(v)}">${pct(v,d)}</span>`;
+const usd=v=>v==null?"–":v>=1e9?"$"+nf(v/1e9)+" mld":v>=1e6?"$"+nf(v/1e6)+" mln":v>=1e3?"$"+nf(v/1e3,0)+"k":"$"+nf(v,0);
+const px=v=>v==null?"–":"$"+nf(v,v<1?3:2);
+const dt=t=>new Date(t*1000).toLocaleString("nl-NL",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"});
+const day=t=>new Date(t*1000).toISOString().slice(0,10);
+const ago=t=>{if(!t)return"nooit";const m=(Date.now()/1000-t)/60;return m<60?Math.max(1,Math.round(m))+" min geleden":m<2880?Math.round(m/60)+" uur geleden":Math.round(m/1440)+" dagen geleden"};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2};
+let D={stocks:[],arch:[],cs:[],st:{},ver:0},ALL=[];
+const HZ=["1d","3d","7d","14d","30d","90d"],HT=["1d","3d","7d","14d","30d","90d","live"];
 
-async function load(){
-  const bust="?t="+Date.now();
-  const get=async n=>{try{const r=await fetch(`data/${n}.json${bust}`);return r.ok?await r.json():null}catch(e){return null}};
-  const [signals,stats,status,wallets]=await Promise.all(["signals","stats","status","wallets"].map(get));
-  D={signals:signals||[],stats:stats||[],status:status||{},wallets:wallets||[]};
-  render();
-}
+/* ---------- dimensies (filters en vergelijkingen delen deze) ---------- */
+const band=(v,b,l)=>{if(v==null)return"Onbekend";for(let i=0;i<b.length;i++)if(v<b[i])return l[i];return l[b.length]};
+const DIM={
+ kind:{n:"Signaaltype",o:["Cluster","Losse aankoop"],g:s=>s.k==="C"?"Cluster":"Losse aankoop"},
+ src:{n:"Bron",o:["Live gemeten","Historisch archief"],g:s=>s.arch?"Historisch archief":"Live gemeten"},
+ usd:{n:"Totaal gekocht",o:["< $250k","$250k–1 mln","$1–5 mln","> $5 mln"],g:s=>band(s.u,[25e4,1e6,5e6],DIM.usd.o)},
+ role:{n:"Wie kocht",o:["CEO","CFO","Commissaris","10%-houder","Fonds","Overig"],multi:1,g:s=>s.roles.map(r=>({CEO:"CEO",CFO:"CFO",DIR:"Commissaris","10%":"10%-houder",FONDS:"Fonds"}[r]||"Overig"))},
+ ni:{n:"Onafhankelijke kopers",o:["1","2","3","4 of meer"],g:s=>s.ni>=4?"4 of meer":String(s.ni||1)},
+ price:{n:"Koers",o:["< $1","$1–5","$5–20","$20–100","> $100"],g:s=>band(s.p0??s.p,[1,5,20,100],DIM.price.o)},
+ adv:{n:"Omzet per dag (liquiditeit)",o:["< $200k","$200k–2 mln","$2–20 mln","> $20 mln","Onbekend"],g:s=>band(s.adv,[2e5,2e6,2e7],DIM.adv.o)},
+ gap:{n:"Instap t.o.v. insiderprijs",o:["Lager","0–5% hoger","5–15% hoger","> 15% hoger","Onbekend"],g:s=>band(s.gap,[1e-9,.05,.15],DIM.gap.o)},
+ mom:{n:"Koers in de 20 dagen ervoor",o:["Daling > 10%","-10% tot 0%","0% tot +10%","Stijging > 10%","Onbekend"],g:s=>band(s.mom,[-.1,0,.1],DIM.mom.o)},
+ hi:{n:"Afstand tot jaartop",o:["> 50% eronder","25–50% eronder","10–25% eronder","< 10% eronder","Onbekend"],g:s=>band(s.hi,[-.5,-.25,-.1],DIM.hi.o)},
+ em:{n:"Moment van melding",o:["Tijdens beurs","Buiten beurs","Onbekend"],g:s=>s.em==="direct"?"Tijdens beurs":s.em?"Buiten beurs":"Onbekend"},
+ mon:{n:"Maand",o:[],g:s=>s.mon},
+ q:{n:"Datakwaliteit",o:["Goed","Splitsing gecorrigeerd","Oude meting","Verdacht"],g:s=>({ok:"Goed",split:"Splitsing gecorrigeerd",oud:"Oude meting"}[s.q]||"Verdacht")}};
+const DEF=()=>({h:"7d",ex:0,basis:"e",cost:0,uniq:1,from:"",to:"",q:"",f:{kind:["Cluster"],q:["Goed","Splitsing gecorrigeerd","Oude meting"]}});
+let S=DEF(),TAB="home",CMP={dim:"usd",h:["1d","3d","7d"],m:"mean"},sort={k:"t",d:-1},page=0,open=null;
+let C={h:"1d",f:{m:[],k:[],a:[],d:[],z:[]},from:"",to:"",rows:null};
 
-function render(){
-  const st=D.status, age=st.generated_at?Date.now()/1000-st.generated_at:1e9, on=age<900;
-  $("#srvDot").className="dot "+(st.generated_at?(on?"on":"off"):"");
-  $("#srvText").textContent=st.generated_at?(on?`Server online · update ${ago(st.generated_at)} geleden`:`Server offline · laatst ${ago(st.generated_at)} geleden`):"Nog geen data";
-  if(st.telegram_url){$("#tgBtn").href=st.telegram_url;$("#tgBtn").classList.remove("hidden")}
-  const c24=st.counts?.["24h"]||{}, c7=st.counts?.["7d"]||{};
-  const best=[...D.stats].filter(s=>s.n>=10&&s.avg_excess!=null&&["1d","30d"].includes(s.horizon)).sort((a,b)=>b.avg_excess-a.avg_excess)[0];
-  $("#kpis").innerHTML=[
-    ["Crypto-signalen 24u",c24.crypto||0,`${c7.crypto||0} in 7 dagen`],
-    ["Insider-signalen 24u",c24.stock||0,`${c7.stock||0} in 7 dagen`],
-    ["Gevolgde wallets",st.crypto?.wallets??D.wallets.length,`blok ${st.crypto?.last_block??"–"} · ${ago(st.crypto?.last_block_at)}`],
-    ["Sterkste signaal",best?NAMES[best.type]:"–",best?`${pct(best.avg_excess)} vs bench · ${best.horizon} · n=${best.n}`:"min. 10 metingen nodig"],
-  ].map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v${typeof v==="string"?" txt":""}">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join("");
-  const types=[...new Set(D.signals.map(s=>s.type))].sort();
-  const fType=$("#fType"), cur=fType.value;
-  fType.innerHTML='<option value="">Alle signaaltypes</option>'+types.map(t=>`<option value="${t}">${NAMES[t]||t}</option>`).join("");
-  fType.value=cur;
-  renderFeed();renderPerf();renderClusters();renderWallets();
-}
+const cost=(s,o)=>(s.co??.015)+(o&&o.basis==="x"&&s.em!=="direct"?.01:0);
+function val(s,h,o=S){const r=h==="live"?s.live:s.r[h];if(!r)return null;let b=o.basis==="x"?(r[4]!=null?4:-1):o.basis==="e"&&r[2]!=null?2:o.basis==="e"&&s.q!=="oud"?-1:0;if(b<0)return null;let v=r[b+(o.ex?1:0)];if(v==null)return null;return v-(o.cost?cost(s,o):0)}
+function dedupe(a){const last={},out=[];for(const s of[...a].sort((x,y)=>x.t-y.t)){const k=s.k+s.a;if(last[k]&&s.t-last[k]<30*86400)continue;last[k]=s.t;out.push(s)}return out}
+function pass(s,skip){for(const k in S.f){if(k===skip||!S.f[k].length)continue;const v=DIM[k].g(s);if(Array.isArray(v)?!v.some(x=>S.f[k].includes(x)):!S.f[k].includes(v))return false}
+ if(S.from&&s.d<S.from||S.to&&s.d>S.to)return false;if(S.q&&!(s.a+" "+(s.c||"")+" "+s.ins.map(i=>i[0]).join(" ")).toLowerCase().includes(S.q.toLowerCase()))return false;return true}
 
-function link(s){const d=s.details||{};
-  if(d.tx)return `<a target="_blank" rel="noopener" href="https://etherscan.io/tx/${esc(d.tx)}">tx</a>`;
-  if(d.filing_url)return `<a target="_blank" rel="noopener" href="${esc(d.filing_url)}">SEC</a>`;return""}
+/* ---------- statistiek ---------- */
+function week(t){return Math.floor((t/86400+3)/7)}
+function boot(list,v){const g={};list.forEach((s,i)=>(g[week(s.t)]??=[]).push(v[i]));const b=Object.values(g);if(b.length<3)return null;let x=12345;const rnd=()=>(x=(x*1103515245+12345)&0x7fffffff)/0x7fffffff,o=[];
+ const agg=b.map(a=>[a.reduce((p,q)=>p+q,0),a.length]);for(let i=0;i<1500;i++){let s=0,n=0;for(let j=0;j<b.length;j++){const a=agg[Math.floor(rnd()*b.length)];s+=a[0];n+=a[1]}o.push(s/n)}o.sort((p,q)=>p-q);return[o[75],o[1424]]}
+function stats(list,h,o){const L=[],v=[];for(const s of list){const x=val(s,h,o);if(x!=null){L.push(s);v.push(x)}}const n=v.length;if(!n)return{n:0};
+ const so=[...v].sort((a,b)=>a-b),k=Math.max(1,Math.ceil(n*.05)),mae=L.map(s=>s.mae).filter(x=>x!=null),m={};L.forEach((s,i)=>(m[s.mon]??=[]).push(v[i]));
+ const ms=Object.values(m).filter(a=>a.length>=5);
+ return{n,L,v,mean:mean(v),med:med(v),win:v.filter(x=>x>0).length/n,ci:n>=10?boot(L,v):null,trim:n>k?mean(so.slice(0,n-k)):null,tail:mean(so.slice(0,k)),mae:mae.length?med(mae):null,mon:ms.length,monPos:ms.filter(a=>mean(a)>0).length}}
+/* ---------- grafieken ---------- */
+const tip=$("#tip");document.addEventListener("mousemove",e=>{const t=e.target.closest?.("[data-tip]");if(!t){tip.style.display="none";return}tip.textContent=t.dataset.tip;tip.style.display="block";tip.style.left=Math.min(innerWidth-tip.offsetWidth-8,e.clientX+14)+"px";tip.style.top=(e.clientY+16+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-10:e.clientY+16)+"px"});
+function bars(items,{fmt=x=>x,h=190,div=false}={}){if(!items.length)return`<div class="empty">Geen metingen</div>`;const W=640,m={l:44,r:8,t:16,b:26},iw=W-m.l-m.r,ih=h-m.t-m.b,mx=Math.max(0,...items.map(i=>i.v)),mn=Math.min(0,...items.map(i=>i.v)),sp=(mx-mn)||1,y=v=>m.t+(mx-v)/sp*ih,bw=iw/items.length,every=Math.ceil(items.length/(W/52));
+ let s=`<svg viewBox="0 0 ${W} ${h}" role="img">`;[mx,(mx+mn)/2,mn].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#13304f"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`);
+ items.forEach((i,k)=>{const x=m.l+k*bw,w=Math.min(34,Math.max(2,bw-3)),a=y(Math.max(0,i.v)),b=y(Math.min(0,i.v));s+=`<g data-tip="${esc(i.tip)}"><rect x="${x}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent"/><rect x="${x+(bw-w)/2}" y="${a}" width="${w}" height="${Math.max(1,b-a)}" rx="${Math.min(3,(b-a)/2)}" fill="${div?(i.pos?"var(--up)":"var(--down)"):"var(--bar)"}" opacity="${i.dim?.4:1}"/></g>`;if(k%every===0)s+=`<text x="${x+bw/2}" y="${h-8}" text-anchor="middle">${esc(i.l)}</text>`});
+ return s+`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="#5c7f9f"/></svg>`}
+function line(pts,{fmt,h=190}){if(pts.length<2)return`<div class="empty">Te weinig afgeronde metingen</div>`;const W=640,m={l:58,r:10,t:12,b:26},xs=pts.map(p=>p.t),ys=pts.map(p=>p.v),x0=xs[0],x1=xs.at(-1)||1,mx=Math.max(...ys),mn=Math.min(...ys),x=t=>m.l+(t-x0)/((x1-x0)||1)*(W-m.l-m.r),y=v=>m.t+(mx-v)/((mx-mn)||1)*(h-m.t-m.b);
+ let s=`<svg viewBox="0 0 ${W} ${h}" role="img">`;[mx,(mx+mn)/2,mn].forEach(v=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#13304f"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`);
+ s+=`<path d="M${pts.map(p=>x(p.t).toFixed(1)+","+y(p.v).toFixed(1)).join("L")}" fill="none" stroke="var(--accent)" stroke-width="2"/>`;pts.forEach((p,i)=>{const a=i?x(pts[i-1].t):m.l;s+=`<rect data-tip="${esc(p.tip)}" x="${a}" y="${m.t}" width="${Math.max(2,x(p.t)-a+1)}" height="${h-m.t-m.b}" fill="transparent"/>`});
+ return s+`<text x="${m.l}" y="${h-8}">${day(x0)}</text><text x="${W-m.r}" y="${h-8}" text-anchor="end">${day(x1)}</text></svg>`}
+function hist(v){const e=[-1e9,-.3,-.2,-.1,-.05,0,.05,.1,.2,.3,1e9],l=["< -30%","-30","-20","-10","-5","0","5","10","20","> 30%"];return bars(l.map((x,i)=>{const n=v.filter(z=>z>=e[i]&&z<e[i+1]).length;return{l:x,v:n,pos:i>=5,tip:`${i===0?"lager dan -30%":i===9?"30% of hoger":`${nf(e[i]*100,0)}% tot ${nf(e[i+1]*100,0)}%`}: ${n} signalen`}}),{fmt:x=>nf(x,0),div:true})}
+/* ---------- tabs ---------- */
+const TABS=[["home","Overzicht"],["exp","Verkenner"],["cmp","Vergelijken"],["crypto","Crypto"],["sys","Systeem"]];
+const seg=(id,opts,cur)=>`<span class="seg" data-seg="${id}">${opts.map(([v,l])=>`<button data-v="${v}" class="${String(cur)===String(v)?"on":""}">${l}</button>`).join("")}</span>`;
+const badges=s=>(s.k==="C"&&s.ni<2?'<span class="tag bad">één partij</span>':"")+(s.gap>.15?'<span class="tag bad">ver boven insiderprijs</span>':"")+(s.q==="verdacht"?'<span class="tag bad">data verdacht</span>':s.q==="split"?'<span class="tag">split gecorrigeerd</span>':"")+(s.pl?'<span class="tag">gepland (10b5-1)</span>':"");
+const V=()=>$("#main");
+function liveOf(s){return s.live?(s.live[2]??s.live[0]):null}
 
-function renderFeed(){
-  const k=$("#fKind").value,t=$("#fType").value,dir=$("#fDir").value,q=$("#fSearch").value.toLowerCase(),min=+$("#fMin").value;
-  const rows=D.signals.filter(s=>(!k||s.kind===k)&&(!t||s.type===t)&&(dir===""||String(s.direction)===dir)&&(s.usd??0)>=min&&
-    (!q||`${s.asset} ${s.actor} ${s.details?.company||""}`.toLowerCase().includes(q))).slice(0,400);
-  const hz=k?HZ[k]:["1h","1d","7d","30d"];
-  if(!rows.length){$("#feedTable").innerHTML=`<tr><td class="empty">Nog geen signalen. Zodra de bot draait verschijnen ze hier.</td></tr>`;return}
-  $("#feedTable").innerHTML=`<thead><tr><th>Tijd</th><th>Signaal</th><th>Asset</th><th class="num">Waarde</th><th>Wie</th><th>Richting</th>${hz.map(h=>`<th class="num">${h}</th>`).join("")}<th></th></tr></thead><tbody>`+
-    rows.map(s=>{const sub=s.kind==="stock"?(s.details?.company||""):(s.details?.from?`van ${s.details.from}`:s.details?.to?`naar ${s.details.to}`:"");
-      return `<tr><td>${when(s.t)}</td><td><span class="badge">${NAMES[s.type]||s.type}</span></td>
-      <td><b>${esc(s.asset)}</b><div class="note" style="margin:0">${esc(sub)}</div></td><td class="num">${money(s.usd)}</td>
-      <td>${esc(s.actor)}${s.details?.role?`<div class="note" style="margin:0">${esc(s.details.role)}</div>`:""}</td><td>${dirBadge(s.direction)}</td>
-      ${hz.map(h=>{const r=s.returns?.[h];const v=r?r.dir_ret:null;return `<td class="num ret" style="color:${retColor(v)}">${s.returns&&h in s.returns?pct(v):"·"}</td>`}).join("")}
-      <td>${link(s)}</td></tr>`}).join("")+"</tbody>";
-}
+function home(){const st=D.st,now=Date.now()/1000,L=D.stocks.filter(s=>s.k==="C"&&s.q!=="verdacht"),rec=L.filter(s=>now-s.t<30*86400&&liveOf(s)!=null).sort((x,y)=>liveOf(y)-liveOf(x)),up=rec.filter(s=>liveOf(s)>0).length,ok=ALL.filter(s=>s.q!=="verdacht"),first=ok.length?day(Math.min(...ok.map(s=>s.t))):"–",mc={};ok.forEach(s=>{const m=mc[s.mon]??={c:0,b:0};s.k==="C"?m.c++:m.b++});const M=Object.keys(mc).sort();
+ V().innerHTML=`<div class="kpis">${[["Clusters, laatste 30 dagen",L.filter(s=>now-s.t<30*86400).length,rec.length?`${up} van ${rec.length} staan nu op winst`:"wacht op koersen"],["Live gemeten",nf(D.stocks.length,0),"signalen sinds de start"],["Historisch archief",nf(D.arch.length,0),D.arch.length?"signalen van de SEC":"nog niet ingeladen (menu h)"],["Data vanaf",first,`${M.length} maanden`]].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("")}</div>
+ <div class="g2 mb"><div class="panel"><h3>Sterkste en zwakste clusters van de laatste 30 dagen, tot nu</h3>${rec.length?bars((rec.length>14?[...rec.slice(0,7),...rec.slice(-7)]:rec).map(s=>({l:s.a,v:liveOf(s),pos:liveOf(s)>0,tip:`${s.a} ${s.c||""}: ${pct(liveOf(s))} sinds ${s.ed||s.d}`})),{fmt:v=>pct(v,0),div:true,h:230}):'<div class="empty">Live-koersen verschijnen na de eerste koersronde.</div>'}</div>
+ <div class="panel"><h3>Clusters per maand</h3>${bars(M.map(m=>({l:m.slice(2),v:mc[m].c,tip:`${m}: ${mc[m].c} clusters, ${mc[m].b} losse aankopen`})),{fmt:v=>nf(v,0),h:230})}</div></div>
+ <div class="panel"><h2>Nieuwste clusters</h2>${tbl(D.stocks.filter(s=>s.k==="C").slice(0,20),["live"],true)}</div>`;bindRows()}
 
-let perfKind="crypto",perfMetric="avg";
-function renderPerf(){
-  const rows=D.stats.filter(s=>s.kind===perfKind), hz=HZ[perfKind], types=[...new Set(rows.map(r=>r.type))];
-  if(!types.length){$("#perfTable").innerHTML=`<tr><td class="empty">Nog geen afgeronde metingen. De eerste crypto-resultaten komen na 5 minuten, aandelen na een paar dagen.</td></tr>`;return}
-  const cell=s=>{if(!s)return'<td class="num" style="color:var(--muted)">–</td>';const v=s[perfMetric];
-    const txt=perfMetric==="hit_rate"?(v==null?"–":`${(v*100).toFixed(0)}%`):pct(v);
-    const col=perfMetric==="hit_rate"?retColor(v==null?null:v-0.5,0.2):retColor(v);
-    return `<td class="num"><span class="ret" style="color:${col}">${txt}</span><div class="note" style="margin:0">n=${s.n}</div></td>`};
-  $("#perfTable").innerHTML=`<thead><tr><th>Signaaltype</th>${hz.map(h=>`<th class="num">${h}</th>`).join("")}</tr></thead><tbody>`+
-    types.map(t=>`<tr><td><span class="badge">${NAMES[t]||t}</span></td>${hz.map(h=>cell(rows.find(r=>r.type===t&&r.horizon===h))).join("")}</tr>`).join("")+"</tbody>";
-}
+function filters(){return Object.entries(DIM).map(([k,d])=>{const base=ALL.filter(s=>pass(s,k)),cnt={};base.forEach(s=>[].concat(d.g(s)).forEach(v=>cnt[v]=(cnt[v]||0)+1));const sel=S.f[k]||[];const o=d.o.filter(v=>cnt[v]||sel.includes(v));
+ return`<details data-dim="${k}" ${sel.length||["usd"].includes(k)||OPENF.has(k)?"open":""}><summary>${d.n} ${sel.length?`<b>(${sel.length})</b>`:""}</summary>${o.map(v=>`<label class="opt"><input type="checkbox" value="${esc(v)}" ${sel.includes(v)?"checked":""}>${esc(v)}<span class="n">${cnt[v]||0}</span></label>`).join("")||'<span class="sm mut">Geen opties</span>'}</details>`}).join("")}
+const OPENF=new Set();
+function current(){let L=ALL.filter(s=>pass(s));return S.uniq?dedupe(L).reverse():L}
+const controls=()=>`<div class="row mb">${seg("h",HZ.map(h=>[h,h.replace("d"," d")]),S.h)}${seg("ex",[[1,"T.o.v. SPY"],[0,"Rendement"]],S.ex)}${seg("basis",[["e","Vanaf instapkoers"],["x","Direct, ook nabeurs"],["a","Vanaf melding"]],S.basis)}<label class="opt"><input type="checkbox" id="cost" ${S.cost?"checked":""}>Kosten eraf</label><label class="opt" data-tip="Meerdere meldingen van hetzelfde aandeel binnen 30 dagen tellen als één"><input type="checkbox" id="uniq" ${S.uniq?"checked":""}>1× per aandeel per 30 d</label></div>`;
+const bindControls=r=>{segs({h:v=>{S.h=v;r()},ex:v=>{S.ex=+v;r()},basis:v=>{S.basis=v;r()}});$("#cost").onchange=e=>{S.cost=+e.target.checked;r()};$("#uniq").onchange=e=>{S.uniq=+e.target.checked;r()}};
+function side(){return`<aside class="panel flt"><div class="row" style="margin-bottom:8px"><h3 style="flex:1;margin:0">Filters</h3><button class="btn sm" id="reset">Wissen</button></div><input type="search" id="q" placeholder="Ticker, bedrijf of insider" value="${esc(S.q)}" style="width:100%"><div class="row" style="margin:8px 0"><input type="date" id="from" aria-label="Vanaf" value="${S.from}"><input type="date" id="to" aria-label="Tot en met" value="${S.to}"></div><div class="row" style="margin-bottom:8px">${[["30","30 d"],["90","3 mnd"],["365","1 jaar"],["0","Alles"]].map(([v,l])=>`<button class="btn sm" data-per="${v}">${l}</button>`).join("")}</div><p class="sm mut" style="margin:0 0 6px">Binnen een groep kun je meerdere opties aanvinken.</p>${filters()}</aside>`}
+function bindSide(r){$$(".flt details").forEach(d=>{const k=d.dataset.dim;d.ontoggle=()=>d.open?OPENF.add(k):OPENF.delete(k);$$("input",d).forEach(i=>i.onchange=()=>{const a=new Set(S.f[k]||[]);i.checked?a.add(i.value):a.delete(i.value);S.f[k]=[...a];OPENF.add(k);page=0;r()})});$("#reset").onclick=()=>{S={...DEF(),h:S.h};page=0;r()};$$("[data-per]").forEach(b=>b.onclick=()=>{S.to="";S.from=+b.dataset.per?day(Date.now()/1000-b.dataset.per*86400):"";page=0;r()});$("#from").onchange=e=>{S.from=e.target.value;page=0;r()};$("#to").onchange=e=>{S.to=e.target.value;page=0;r()};let t;$("#q").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{S.q=e.target.value;page=0;r();const q=$("#q");q.focus();q.setSelectionRange(q.value.length,q.value.length)},300)}}
+function exp(){const sc=$(".flt")?.scrollTop||0,L=current(),s=stats(L,S.h,S),old=L.filter(x=>x.q==="oud"&&x.r[S.h]).length,mo={};if(s.n)s.L.forEach((x,i)=>(mo[x.mon]??=[]).push(s.v[i]));
+ V().innerHTML=`<div class="ex">${side()}<div>${controls()}<div class="kpis">${[["Signalen",L.length,`${s.n} gemeten na ${S.h.replace("d"," dagen")}`],["Gemiddeld",s.n?P(s.mean):"–",s.ci?`90%-marge ${pct(s.ci[0])} tot ${pct(s.ci[1])}`:""],["Mediaan",s.n?P(s.med):"–","het middelste signaal, ter info"],[S.ex?"Verslaat SPY":"Positief",s.n?nf(s.win*100,0)+"%":"–",""],["Zonder beste 5%",s.trim!=null?P(s.trim):"–","test op uitschieters"],["Tussentijdse daling",s.mae!=null?P(s.mae):"–","mediaan, binnen 30 dagen"]].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join("")}</div>
+ ${old&&S.basis==="e"?`<p class="sm warn">${old} metingen hebben nog geen instapkoers en gebruiken de koers bij de melding.</p>`:""}
+ <div class="g2 mb"><div class="panel"><h3>Verdeling van de uitkomsten</h3>${s.n?hist(s.v):'<div class="empty">Geen metingen</div>'}</div><div class="panel"><h3>Gemiddelde per maand</h3>${bars(Object.keys(mo).sort().map(m=>({l:m.slice(2),v:mean(mo[m]),pos:mean(mo[m])>0,dim:mo[m].length<5,tip:`${m}: ${pct(mean(mo[m]))} (n=${mo[m].length})`})),{fmt:v=>pct(v),div:true})}</div>
+ </div>
+ <div class="panel"><div class="row" style="margin-bottom:8px"><h3 style="flex:1;margin:0">Signalen</h3><button class="btn" id="csv">Download CSV</button></div>${tbl(L,HT)}</div></div></div>`;
+ bindControls(exp);bindSide(exp);bindRows(exp);$(".flt").scrollTop=sc;$("#csv").onclick=()=>csv(L);save()}
 
-function renderClusters(){
-  const cl=D.signals.filter(s=>s.type==="INSIDER_CLUSTER");
-  $("#clusterCards").innerHTML=cl.length?cl.map(s=>`<div class="card"><h3>${esc(s.asset)} · ${money(s.usd)}</h3>
-    <div class="note" style="margin:0">${esc(s.details?.company||"")} · ${when(s.t)} · ${esc(s.actor)}</div>
-    <ul>${(s.details?.insiders||[]).map(i=>`<li>${esc(i.name)} (${esc(i.role||"-")}) – ${money(i.usd)} op ${esc(i.date)}</li>`).join("")}</ul>
-    <div style="margin-top:8px">${HZ.stock.map(h=>{const r=s.returns?.[h];return `<span class="badge" style="color:${retColor(r?.dir_ret)}">${h} ${pct(r?.dir_ret)}</span> `}).join("")}</div></div>`).join("")
-    :`<div class="empty">Nog geen clusters: meerdere insiders die binnen korte tijd hetzelfde aandeel kopen.</div>`;
-}
+function tbl(L,hz,small){if(!L.length)return'<div class="empty">Geen signalen met deze filters.</div>';const key={t:s=>s.t,a:s=>s.a,u:s=>s.u,p:s=>s.p0??s.p,adv:s=>s.adv,mae:s=>s.mae},g=key[sort.k]||(s=>val(s,sort.k));let R=L;if(!small)R=[...L].sort((a,b)=>{const x=g(a),y=g(b);return x==null?1:y==null?-1:(x<y?-1:x>y?1:0)*sort.d});
+ const N=small?L.length:40,pg=Math.max(1,Math.ceil(R.length/N));if(!small)page=Math.min(page,pg-1);const th=(k,l,n)=>`<th class="${n?"n":""} ${small?"":"s"}" ${small?"":`data-sort="${k}" tabindex="0"`}>${l}${!small&&sort.k===k?(sort.d<0?" ↓":" ↑"):""}</th>`;
+ const cell=(s,h)=>{const v=small?liveOf(s):val(s,h);return`<td class="n">${v==null?'<span class="mut">·</span>':P(v)}</td>`};
+ return`<div class="tw"><table><thead><tr>${th("t","Melding")}${th("a","Aandeel")}${th("u","Gekocht",1)}${th("p","Koers",1)}${hz.map(h=>th(h,h==="live"?"Live":h,1)).join("")}${th("mae","Dal",1)}${th("adv","Omzet/dag",1)}</tr></thead><tbody>${(small?R:R.slice(page*N,page*N+N)).map(s=>`<tr class="c" data-id="${s.id}" tabindex="0"><td>${dt(s.t)}</td><td><b>${esc(s.a)}</b> <span class="mut sm">${esc((s.c||"").slice(0,20))}</span><div class="lb">${badges(s)}</div></td><td class="n">${usd(s.u)}</td><td class="n">${px(s.p0??s.p)}</td>${hz.map(h=>cell(s,h)).join("")}<td class="n">${s.mae==null?"·":pct(s.mae,0)}</td><td class="n">${usd(s.adv)}</td></tr>${open===s.id?`<tr><td colspan="${hz.length+6}" class="w">${detail(s)}</td></tr>`:""}`).join("")}</tbody></table></div>${!small&&pg>1?`<div class="row" style="margin-top:10px"><button class="btn" id="pv" ${page?"":"disabled"}>Vorige</button><span class="mut">Pagina ${page+1} van ${pg}</span><button class="btn" id="nx" ${page<pg-1?"":"disabled"}>Volgende</button></div>`:""}`}
+function detail(s){return`<div class="g2"><div><b>Kopers</b> <span class="mut">(${s.ni} onafhankelijk)</span><ul>${s.ins.map(i=>`<li>${esc(i[0])} <span class="mut">${esc(i[1]||"-")}</span> ${usd(i[2])} op ${esc(i[3])}</li>`).join("")}</ul>${safeUrl(s.f)?`<a href="${safeUrl(s.f)}" target="_blank" rel="noopener">SEC-melding</a> · `:""}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.a)}" target="_blank" rel="noopener">Yahoo</a></div>
+ <div><table><tbody><tr><td>Koers bij melding</td><td class="n">${px(s.p0??s.p)}</td></tr><tr><td>Instapkoers ${s.ed?`(${s.ed}, ${s.em==="direct"?"direct":"opening"})`:""}</td><td class="n">${px(s.e)}</td></tr><tr><td>Laatste koers ${s.last?`(${s.last})`:""}</td><td class="n">${px(s.lp)}</td></tr><tr><td>Instap t.o.v. insiderprijs</td><td class="n">${pct(s.gap)}</td></tr><tr><td>Hoogste / laagste binnen 30 dagen</td><td class="n">${pct(s.mfe)} / ${pct(s.mae)}</td></tr><tr><td>20 dagen ervoor</td><td class="n">${pct(s.mom)}</td></tr><tr><td>Geschatte kosten heen en terug</td><td class="n">${nf(cost(s)*100)}%</td></tr></tbody></table></div></div>`}
+function bindRows(r){const re=r||(()=>render());$$("tr.c").forEach(t=>{const f=()=>{const y=scrollY;open=open===+t.dataset.id?null:+t.dataset.id;re();scrollTo(0,y)};t.onclick=f;t.onkeydown=e=>{if(e.key==="Enter")f()}});$$("[data-sort]").forEach(h=>{h.onclick=()=>{const y=scrollY,k=h.dataset.sort;sort={k,d:sort.k===k?-sort.d:-1};re();scrollTo(0,y)};h.onkeydown=e=>{if(e.key==="Enter")h.click()}});if($("#pv")){$("#pv").onclick=()=>{page--;re()};$("#nx").onclick=()=>{page++;re()}}}
+function csv(L){const n=v=>v==null?"":String(v).replace(".",","),q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},H=[...HZ,"live"];const o=[["Melding","Type","Ticker","Bedrijf","USD","Koers melding","Instapkoers",...H.flatMap(h=>[h+" rendement",h+" t.o.v. SPY"]),"Dal 30d","Omzet per dag"].join(";")];L.forEach(s=>o.push([dt(s.t),s.k==="C"?"Cluster":"Aankoop",q(s.a),q(s.c),n(s.u),n(s.p0??s.p),n(s.e),...H.flatMap(h=>[n(val(s,h,{...S,ex:0})),n(val(s,h,{...S,ex:1}))]),n(s.mae),n(s.adv)].join(";")));const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+o.join("\n")],{type:"text/csv"}));a.download="whaletracker.csv";a.click()}
 
-function renderWallets(){
-  $("#walletTable").innerHTML=D.wallets.length?`<thead><tr><th>Naam</th><th>Adres</th></tr></thead><tbody>`+
-    D.wallets.map(w=>`<tr><td>${esc(w.label)}</td><td class="mono"><a target="_blank" rel="noopener" href="https://etherscan.io/address/${esc(w.address)}">${esc(w.address)}</a></td></tr>`).join("")+"</tbody>"
-    :`<tr><td class="empty">Nog geen wallets. Voeg ze toe in config.yaml of via Telegram: /watch 0x… Naam</td></tr>`;
-}
+const MET={mean:["Gemiddeld",s=>s.mean],med:["Mediaan",s=>s.med],win:["Verslaat SPY",s=>s.win-.5],mae:["Tussentijdse daling",s=>s.mae]};
+function cmp(){const sc=$(".flt")?.scrollTop||0,d=DIM[CMP.dim],L=(S.uniq?dedupe:x=>x)(ALL.filter(s=>pass(s,CMP.dim))),opts=d.o.filter(v=>L.some(s=>[].concat(d.g(s)).includes(v))),show=(s)=>CMP.m==="win"?nf(s.win*100,0)+"%":pct(MET[CMP.m][1](s));
+ V().innerHTML=`<div class="ex">${side()}<div><div class="panel"><div class="row"><label>Vergelijk op <select id="dim">${Object.entries(DIM).map(([k,x])=>`<option value="${k}" ${k===CMP.dim?"selected":""}>${x.n}</option>`).join("")}</select></label>${seg("m",Object.entries(MET).map(([k,x])=>[k,x[0]]),CMP.m)}<span class="row">${HZ.map(h=>`<label class="opt"><input type="checkbox" data-hz="${h}" ${CMP.h.includes(h)?"checked":""}>${h}</label>`).join("")}</span></div></div>${controls()}
+ <div class="panel"><h2>${d.n}</h2><p class="sm mut" style="margin:0 0 8px">Flets = minder dan 30 metingen, dus nog geen conclusie waard. De marge geldt voor het gemiddelde.</p><div class="tw"><table><thead><tr><th>Groep</th>${CMP.h.map(h=>`<th class="n">${h}</th><th class="n">n</th><th class="n">90%-marge</th>`).join("")}</tr></thead><tbody>${opts.map(v=>{const g=L.filter(s=>[].concat(d.g(s)).includes(v));return`<tr><td><b>${esc(v)}</b></td>${CMP.h.map(h=>{const s=stats(g,h,S);if(!s.n)return'<td class="n mut">–</td><td class="n mut">0</td><td></td>';const x=MET[CMP.m][1](s),a=Math.min(Math.abs(x||0)/(CMP.m==="win"?.15:.06),1)*.38;return`<td class="n" style="opacity:${s.n<30?.55:1};background:color-mix(in srgb,${x>0?"var(--up)":"var(--down)"} ${Math.round(a*100)}%,transparent)"><b>${show(s)}</b></td><td class="n mut">${s.n}</td><td class="n mut sm">${s.ci?pct(s.ci[0])+" / "+pct(s.ci[1]):"–"}</td>`}).join("")}</tr>`}).join("")||'<tr><td class="empty">Geen data</td></tr>'}</tbody></table></div></div>
+ ${CMP.h.map(h=>`<div class="panel"><h3>${MET[CMP.m][0]} na ${h.replace("d"," dagen")}</h3>${bars(opts.map(v=>({v,s:stats(L.filter(s=>[].concat(d.g(s)).includes(v)),h,S)})).filter(o=>o.s.n&&MET[CMP.m][1](o.s)!=null).map(o=>{const x=MET[CMP.m][1](o.s);return{l:o.v,v:x,pos:x>0,dim:o.s.n<30,tip:`${o.v}: ${show(o.s)} (n=${o.s.n})`}}),{fmt:v=>CMP.m==="win"?nf((v+.5)*100,0)+"%":pct(v),div:true})}</div>`).join("")}</div></div>`;
+ bindControls(cmp);bindSide(cmp);segs({m:v=>{CMP.m=v;cmp()}});$("#dim").onchange=e=>{CMP.dim=e.target.value;cmp()};$$("[data-hz]").forEach(i=>i.onchange=()=>{const a=HZ.filter(h=>$(`[data-hz="${h}"]`).checked);CMP.h=a.length?a:CMP.h;cmp()});$(".flt").scrollTop=sc;save()}
 
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
-  ["feed","perf","clusters","wallets"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
-});
-["#fKind","#fType","#fDir","#fMin"].forEach(s=>$(s).onchange=renderFeed);
-$("#fSearch").oninput=renderFeed;
-const seg=(id,fn)=>document.querySelectorAll(id+" button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("active",x===b));fn(b.dataset.v);renderPerf()});
-seg("#perfKind",v=>perfKind=v);seg("#perfMetric",v=>perfMetric=v);
-load();setInterval(load,60000);
-</script>
-</body>
-</html>
+/* ---------- crypto ---------- */
+const CN={WHALE_BUY:"Whale koopt",WHALE_SELL:"Whale verkoopt",WHALE_TO_EXCHANGE:"Whale naar beurs",WHALE_FROM_EXCHANGE:"Whale van beurs",WHALE_TRANSFER_IN:"Whale ontvangt",WHALE_TRANSFER_OUT:"Whale verstuurt",EXCHANGE_INFLOW:"Instroom beurs",EXCHANGE_OUTFLOW:"Uitstroom beurs",LARGE_TRANSFER:"Grote transfer"},DN={"1":"Bullish","-1":"Bearish","0":"Neutraal"},CH=["5m","1h","4h","1d","7d"],CD={m:["Maand",0,x=>x],k:["Type",1,x=>CN[x]||x],a:["Munt",2,x=>x],d:["Richting",3,x=>DN[x]],z:["Grootte",4,x=>x]};
+function crypto(){const ok=(r,skip)=>Object.entries(CD).every(([k,c])=>k===skip||!C.f[k].length||C.f[k].includes(String(r[c[1]]))),R=D.cs.filter(r=>ok(r)),agg=(rows)=>{const o=rows.reduce((a,r)=>[a[0]+r[6],a[1]+r[7],a[2]+r[8],a[3]+(r[9]||0),a[4]+r[10],a[5]+r[11]],[0,0,0,0,0,0]);return{n:o[0],m:o[0]?o[1]/o[0]:null,w:o[0]?o[2]/o[0]:null,x:o[4]?o[3]/o[4]:null,hrs:o[5]}};
+ const grp=[...new Set(R.map(r=>[r[1],r[2],r[3]].join("|")))].sort(),days=D.st.crypto.days||[];if(!C.from&&days.length){C.to=days.at(-1)[0];C.from=days[Math.max(0,days.length-3)][0]}
+ const best=CH.map(h=>agg(R.filter(r=>r[5]===h&&r[3]!==0)));
+ V().innerHTML=`<div class="ex"><aside class="panel flt"><h3>Filters</h3>${Object.entries(CD).map(([k,c])=>{const o=[...new Set(D.cs.map(r=>String(r[c[1]])))].sort();return`<details data-c="${k}" open><summary>${c[0]} ${C.f[k].length?`<b>(${C.f[k].length})</b>`:""}</summary>${o.map(v=>`<label class="opt"><input type="checkbox" value="${esc(v)}" ${C.f[k].includes(v)?"checked":""}>${esc(c[2](v))}<span class="n">${nf(D.cs.filter(r=>ok(r,k)&&String(r[c[1]])===v&&r[5]==="5m").reduce((a,r)=>a+r[6],0),0)}</span></label>`).join("")}</details>`}).join("")}</aside><div>
+ <div class="panel"><h2>Voorspellen de crypto-stromen iets?</h2><p class="sm mut" style="margin:0 0 8px">Gemiddeld rendement als je de richting van het signaal had gevolgd, zonder kosten. Reken voor heen en terug op minstens 0,2%. Neutrale signalen tellen niet mee in de grafiek.</p>${bars(CH.map((h,i)=>({l:h,v:best[i].m||0,pos:best[i].m>0,tip:`${h}: ${pct(best[i].m,2)}, ${best[i].w==null?"–":nf(best[i].w*100,0)+"%"} goed (n=${best[i].n})`})),{fmt:v=>pct(v,2),div:true})}</div>
+ <div class="panel"><h3>Per type en munt</h3><div class="tw"><table><thead><tr><th>Signaal</th><th>Richting</th>${CH.map(h=>`<th class="n">${h}</th>`).join("")}<th class="n">1d goed</th><th class="n">1d t.o.v. BTC</th><th class="n">n</th></tr></thead><tbody>${grp.map(g=>{const[k,a,d]=g.split("|"),x=R.filter(r=>r[1]===k&&r[2]===a&&String(r[3])===d),y=agg(x.filter(r=>r[5]==="1d"));return`<tr><td>${esc(CN[k]||k)} <b>${esc(a)}</b></td><td>${DN[d]}</td>${CH.map(h=>`<td class="n">${P(agg(x.filter(r=>r[5]===h)).m,2)}</td>`).join("")}<td class="n">${d==="0"||y.w==null?"–":nf(y.w*100,0)+"%"}</td><td class="n">${P(y.x,2)}</td><td class="n mut">${y.n}</td></tr>`}).join("")}</tbody></table></div><p class="sm mut" style="margin:8px 0 0">Veel signalen vallen in hetzelfde uur en meten dus dezelfde koersbeweging. De echte steekproef is kleiner dan n.</p></div>
+ <div class="panel"><h3>Signalen per dag</h3>${bars(days.map(d=>({l:d[0].slice(5),v:d[1],tip:`${d[0]}: ${d[1]} signalen`})),{fmt:v=>nf(v,0)})}</div>
+ <div class="panel"><div class="row mb"><h3 style="margin:0;flex:1">Losse signalen</h3><input type="date" id="cf" value="${C.from}" min="${days[0]?.[0]||""}" aria-label="Vanaf"><input type="date" id="ct" value="${C.to}" aria-label="Tot en met"><button class="btn" id="cl">Laden</button></div><div id="cr">${C.rows?crows():'<div class="empty">Kies een periode en klik op Laden.</div>'}</div></div></div></div>`;
+ $$("[data-c] input").forEach(i=>i.onchange=()=>{const k=i.closest("[data-c]").dataset.c,a=new Set(C.f[k]);i.checked?a.add(i.value):a.delete(i.value);C.f[k]=[...a];const y=scrollY;crypto();scrollTo(0,y)});
+ $("#cl").onclick=async()=>{C.from=$("#cf").value;C.to=$("#ct").value;const w=days.map(d=>d[0]).filter(d=>d>=C.from&&d<=C.to).slice(-31);$("#cr").innerHTML='<div class="empty">Laden…</div>';C.rows=(await Promise.all(w.map(d=>get("crypto/"+d)))).flat().filter(Boolean).sort((a,b)=>b.t-a.t);$("#cr").innerHTML=crows()}}
+function crows(){const f=C.f,sz=u=>u<2e6?"<2M":u<5e6?"2-5M":u<2e7?"5-20M":">20M",R=C.rows.filter(s=>(!f.k.length||f.k.includes(s.k))&&(!f.a.length||f.a.includes(s.a))&&(!f.d.length||f.d.includes(String(s.d)))&&(!f.z.length||f.z.includes(sz(s.u)))&&(!f.m.length||f.m.includes(day(s.t).slice(0,7))));if(!R.length)return'<div class="empty">Geen signalen in deze selectie.</div>';return`<p class="sm mut">${R.length} signalen${R.length>300?", de nieuwste 300 getoond":""}. Maximaal 31 dagen tegelijk.</p><div class="tw"><table><thead><tr><th>Tijd</th><th>Signaal</th><th>Munt</th><th class="n">Waarde</th><th>Wie</th><th>Richting</th>${CH.map(h=>`<th class="n">${h}</th>`).join("")}<th></th></tr></thead><tbody>${R.slice(0,300).map(s=>`<tr><td>${dt(s.t)}</td><td>${esc(CN[s.k]||s.k)}</td><td><b>${esc(s.a)}</b></td><td class="n">${usd(s.u)}</td><td>${esc(s.w)}</td><td>${DN[s.d]}</td>${CH.map(h=>`<td class="n">${s.r[h]?P(s.r[h][0],2):"·"}</td>`).join("")}<td>${/^0x[0-9a-f]+$/i.test(s.tx||"")?`<a href="https://etherscan.io/tx/${s.tx}" target="_blank" rel="noopener">tx</a>`:""}</td></tr>`).join("")}</tbody></table></div>`}
+
+function health(){const s=D.st,n=Date.now()/1000,a=[["Server",n-(s.generated_at||0)<1800,`laatste update ${ago(s.generated_at)}`]];
+ if(s.crypto.enabled)a.push(["Crypto",n-(s.crypto.last_block_at||0)<2400,s.crypto.error||`laatste blok ${ago(s.crypto.last_block_at)}`]);if(s.stocks.enabled)a.push(["Insider-meldingen",n-(s.stocks.last_poll_at||0)<3600,`SEC gecontroleerd ${ago(s.stocks.last_poll_at)}`],["Aandelenkoersen",!s.stocks.error&&n-(s.stocks.prices_at||0)<4*86400,s.stocks.error||`ververst ${ago(s.stocks.prices_at)}`]);return a}
+function sys(){const s=D.st,c=s.crypto,sus=ALL.filter(x=>x.q==="verdacht");V().innerHTML=`<div class="g2 mb"><div class="panel"><h3>Werkt alles?</h3>${health().map(h=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span class="dot ${h[1]?"g":"r"}"></span><b style="flex:1">${h[0]}: ${h[1]?"werkt":"staat stil"}</b><span class="mut">${esc(h[2])}</span></div>`).join("")}<p class="sm mut">Bij stilstand stuurt de bot je een privébericht in Telegram.</p></div>
+ <div class="panel"><h3>Verbruik en dekking</h3><table><tbody><tr><td>Alchemy deze maand (geteld sinds v2)</td><td class="n">${c.cu_used==null?"–":nf(c.cu_used/1e6)+" van 30 mln"}</td></tr><tr><td>Crypto-aanbieder nu</td><td class="n">${esc(c.provider||"–")}</td></tr><tr><td>Aandelen met koersen</td><td class="n">${s.stocks.tickers_ok} van ${s.stocks.tickers}</td></tr><tr><td>Historisch archief</td><td class="n">${s.archive_at?`${D.arch.length} signalen`:"nog niet ingeladen"}</td></tr><tr><td>Minimale insideraankoop</td><td class="n">${usd(s.stocks.min_usd)}</td></tr><tr><td>Minimale exchange-stroom</td><td class="n">${usd(c.min_usd)}</td></tr><tr><td>Gevolgde wallets</td><td class="n">${esc((s.wallets||[]).map(w=>w.label).join(", ")||"geen")}</td></tr></tbody></table></div></div>
+ <div class="panel"><h3>Hoe er gemeten wordt</h3><ul><li><b>Instapkoers:</b> de koers van de melding tijdens beurstijd, anders de opening van de volgende handelsdag.</li><li><b>Horizon:</b> de slotkoers op of na dag 1, 3, 7, 14, 30 en 90 na de melding. Valt die in een weekend, dan telt de volgende handelsdag.</li><li><b>Live:</b> de laatste bekende koers, tijdens beurstijd elk uur ververst.</li><li><b>Kosten (schatting van de spread, heen en terug):</b> 0,3% bij meer dan $20 mln omzet per dag, 0,6% vanaf $2 mln, 1,5% vanaf $200k en 4% daaronder. Onder $1 meer, want 1 cent is daar al ruim 1%. Voor- en nabeurs komt er 1% bij.</li><li><b>Niet meegenomen:</b> dividend, belasting en de dollarkoers.</li><li><b>Archief:</b> aandelen die inmiddels van de beurs zijn, hebben vaak geen koersen meer. Daardoor kan het archief te gunstig uitvallen.</li></ul></div>
+ <div class="panel"><h3>Uitgesloten als verdacht (${sus.length})</h3><p class="sm mut" style="margin:0 0 8px">Meestal een splitsing met fusie of uitkering. Ze staan nergens in de gemiddelden.</p>${sus.length?`<div class="tw"><table><thead><tr><th>Datum</th><th>Aandeel</th><th class="n">Gemeten</th></tr></thead><tbody>${sus.slice(0,60).map(x=>`<tr><td>${dt(x.t)}</td><td><b>${esc(x.a)}</b> ${esc(x.c||"")}</td><td class="n">${HZ.filter(h=>x.r[h]).map(h=>h+" "+pct(x.r[h][0],0)).join(" · ")||"–"}</td></tr>`).join("")}</tbody></table></div>`:""}</div>`}
+
+/* ---------- opstart ---------- */
+function segs(m){for(const k in m){const e=$(`[data-seg="${k}"]`);if(e)$$("button",e).forEach(b=>b.onclick=()=>m[k](b.dataset.v))}}
+const R={home,exp,cmp,crypto,sys};
+function render(){$("#nav").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===TAB?"on":""}">${t[1]}</button>`).join("");$$("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));const bad=health().filter(h=>!h[1]);$("#hd").innerHTML=`<span class="pill"><span class="dot ${bad.length?"r":"g"}"></span>${bad.length?esc(bad.map(b=>b[0]).join(", "))+" staat stil":"Alles werkt"}</span>`+(safeUrl(D.st.telegram_url)?`<a class="pill" href="${safeUrl(D.st.telegram_url)}" target="_blank" rel="noopener">Telegram-kanaal</a>`:"");R[TAB]()}
+function go(t){TAB=t;page=0;open=null;render();save();scrollTo(0,0)}
+function save(){try{history.replaceState(null,"","#"+encodeURIComponent(JSON.stringify({t:TAB,s:S,c:CMP})))}catch(e){}}
+async function get(n){try{const r=await fetch(`data/${n}.json?t=${Math.floor(Date.now()/6e4)}`);return r.ok?await r.json():null}catch(e){return null}}
+async function load(first){const[a,c,d]=await Promise.all(["stocks","crypto_stats","status"].map(get));if(!d||!(d.version>=2)){if(first)$("#main").innerHTML='<div class="empty">Nog geen data in het nieuwe formaat. Na het starten van de bot duurt dat ongeveer 2 minuten.</div>';return}
+ const same=!first&&D.st.archive_at===d.archive_at&&Date.now()-AT<36e5;D={stocks:a||[],arch:same?D.arch:[],cs:c||[],st:d};prep();paint(first);
+ if(!same&&(d.archive_years||[]).length){const z=await Promise.all(d.archive_years.map(y=>get("archive/"+y)));AT=Date.now();D.arch=z.flat().filter(Boolean);D.arch.forEach(s=>s.arch=1);prep();paint(false)}}
+let AT=0;
+function prep(){ALL=[...D.stocks,...D.arch];ALL.forEach(s=>{s.id=s.i;s.d=day(s.t);s.mon=s.d.slice(0,7);s.r=s.r||{};s.roles=s.roles||[];s.ins=s.ins||[]});DIM.mon.o=[...new Set(ALL.map(s=>s.mon))].sort().reverse();}
+function paint(first){const ae=document.activeElement;if(first||!(ae&&/INPUT|SELECT/.test(ae.tagName)&&ae.type!=="checkbox")){const y=scrollY;render();if(!first)scrollTo(0,y)}}
+try{const h=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(R[h.t])TAB=h.t;const f={};for(const k in h.s.f)if(DIM[k]&&Array.isArray(h.s.f[k]))f[k]=h.s.f[k].map(String);const d=DEF();S={...d,h:HZ.includes(h.s.h)?h.s.h:d.h,ex:+!!h.s.ex,basis:["a","x"].includes(h.s.basis)?h.s.basis:"e",cost:+!!h.s.cost,uniq:+!!h.s.uniq,q:String(h.s.q||""),from:/^\d{4}-\d\d-\d\d$/.test(h.s.from)?h.s.from:"",to:/^\d{4}-\d\d-\d\d$/.test(h.s.to)?h.s.to:"",f}}catch(e){}
+load(true);setInterval(()=>load(false),3e5);
+</script></body></html>
